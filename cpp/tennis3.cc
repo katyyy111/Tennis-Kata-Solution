@@ -1,17 +1,22 @@
 #include <string>
 
-const std::string tennis_score(int p1, int p2) {
-    std::string s;
-    std::string p1N = "player1";
-    std::string p2N = "player2";
-    if ((p1 < 4 && p2 < 4) && (p1 + p2 < 6)) {
-        std::string p[4] = {"Love", "Fifteen", "Thirty", "Forty"}; 
-        s = p[p1];
-        return (p1 == p2) ? s + "-All" : s + "-" + p[p2];
+const std::string pointNames[4] = {"Love", "Fifteen", "Thirty", "Forty"};
+
+const std::string tennis_score(int player1Score, int player2Score) {
+    std::string player1Name = "player1";
+    std::string player2Name = "player2";
+    bool isEndgame = !((player1Score < 4 && player2Score < 4) && (player1Score + player2Score < 6));
+    if (!isEndgame) {
+        std::string score = pointNames[player1Score];
+        return (player1Score == player2Score) ? score + "-All" : score + "-" + pointNames[player2Score];
     } else {
-        if (p1 == p2)
+        if (player1Score == player2Score)
             return "Deuce";
-        s = p1 > p2 ? p1N : p2N;
-        return ((p1-p2)*(p1-p2) == 1) ? "Advantage " + s : "Win for " + s;
+        std::string lead = player1Score > player2Score ? player1Name : player2Name;
+        bool isAdvantage = (player1Score-player2Score)*(player1Score-player2Score) == 1;
+        if (isAdvantage)
+            return "Advantage " + lead;
+        else
+            return "Win for " + lead;
     }
 }
